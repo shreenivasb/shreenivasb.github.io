@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreenivas Badageri — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --paper:   #ECEEE9;
+    --paper-2: #E2E5DE;
+    --ink:     #1B242B;
+    --ink-soft:#4A5560;
+    --grid:    #C3CFD4;
+    --amber:   #E0A23A;
+    --teal:    #2F6F76;
+    --rust:    #B4552F;
+    --line-w:  1px;
+    --max:     880px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  a{ color:var(--teal); text-decoration:none; border-bottom:1px solid var(--teal); }
+  a:hover{ color:var(--rust); border-color:var(--rust); }
+
+  ::selection{ background:var(--amber); color:var(--ink); }
+
+  /* ---------- grid paper backdrop ---------- */
+  .gridbg{
+    background-image:
+      linear-gradient(var(--grid) var(--line-w), transparent var(--line-w)),
+      linear-gradient(90deg, var(--grid) var(--line-w), transparent var(--line-w));
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+    opacity:0.35;
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+
+  /* ---------- shell ---------- */
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- dimension-line divider ---------- */
+  .dim{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:64px 0 40px;
+    color:var(--ink-soft);
+  }
+  .dim::before, .dim::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:
+      repeating-linear-gradient(90deg, var(--ink-soft) 0 1px, transparent 1px 8px);
+    position:relative;
+  }
+  .dim .label{
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  /* ---------- header / title block ---------- */
+  header{
+    position:relative;
+    overflow:hidden;
+    border-bottom:2px solid var(--ink);
+    padding:56px 0 40px;
+  }
+  header .wrap{ position:relative; z-index:1; }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:14px;
+  }
+
+  h1{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(2rem, 5vw, 3.2rem);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0 0 8px;
+    text-transform:uppercase;
+  }
+
+  .role-line{
+    font-size:clamp(1rem, 2.4vw, 1.25rem);
+    color:var(--ink-soft);
+    margin-bottom:28px;
+  }
+
+  .title-stamp{
+    display:inline-grid;
+    grid-template-columns:auto auto;
+    gap:4px 20px;
+    border:1px solid var(--ink);
+    padding:14px 18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    background:rgba(255,255,255,0.35);
+  }
+  .title-stamp dt{ color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.06em; }
+  .title-stamp dd{ margin:0; font-weight:600; }
+
+  /* ---------- section labels ---------- */
+  h2{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 20px;
+  }
+  h2 .num{ color:var(--amber); }
+
+  section{ position:relative; }
+
+  /* ---------- about ---------- */
+  .about p{
+    max-width:62ch;
+    font-size:1.05rem;
+  }
+
+  /* ---------- project sheets ---------- */
+  .sheet{
+    border:1px solid var(--ink);
+    background:rgba(255,255,255,0.4);
+    margin-bottom:28px;
+    position:relative;
+  }
+  .sheet-body{
+    padding:26px 26px 20px;
+  }
+  .sheet-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1.15rem;
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .sheet-context{ color:var(--ink-soft); font-size:0.95rem; margin-bottom:14px; max-width:60ch; }
+  .sheet-role{ font-size:0.95rem; margin-bottom:0; max-width:60ch; }
+  .sheet-role strong{ color:var(--teal); }
+
+  .stamp{
+    border-top:1px solid var(--ink);
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+  }
+  .stamp div{
+    padding:10px 14px;
+    border-left:1px solid var(--ink);
+  }
+  .stamp div:first-child{ border-left:none; }
+  .stamp .k{
+    display:block;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-size:9px;
+    margin-bottom:3px;
+  }
+  .stamp .v{ font-weight:600; }
+  .stamp .v.result{ color:var(--rust); }
+
+  @media (max-width:640px){
+    .stamp{ grid-template-columns:repeat(2, 1fr); }
+    .stamp div:nth-child(3){ border-left:none; }
+  }
+
+  /* ---------- tools grid ---------- */
+  .tools{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .tool-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    border:1px solid var(--ink);
+    padding:7px 12px;
+    background:rgba(255,255,255,0.4);
+  }
+
+  /* ---------- certs / languages ---------- */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  @media (max-width:640px){ .split{ grid-template-columns:1fr; } }
+
+  .lang-row{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:8px 0;
+    border-bottom:1px solid var(--grid);
+  }
+  .lang-row span:last-child{ color:var(--teal); font-weight:600; }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:2px solid var(--ink);
+    margin-top:60px;
+    padding:32px 0 60px;
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  footer .mono{ font-size:12px; color:var(--ink-soft); }
+  .cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    border:1px solid var(--ink);
+    padding:10px 18px;
+    background:var(--ink);
+    color:var(--paper) !important;
+    border-bottom:1px solid var(--ink) !important;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .cta:hover{
+    background:var(--amber);
+    color:var(--ink) !important;
+    border-color:var(--ink) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .cta{ transition:none; }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="gridbg"></div>
+  <div class="wrap">
+    <div class="eyebrow">Portfolio — Rev. 01</div>
+    <h1>Shreenivas Badageri</h1>
+    <div class="role-line">Production Engineer building toward Lean, Operations &amp; Supply Chain Management</div>
+
+    <dl class="title-stamp">
+      <dt>Based</dt><dd>Berlin, DE</dd>
+      <dt>Program</dt><dd>M.Sc. Production Engineering, TU Berlin</dd>
+      <dt>Prior Role</dt><dd>Project Coordination, SMS Group (India)</dd>
+      <dt>Seeking</dt><dd>Working Student / Internship</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="dim"><span class="label">01 — About</span></div>
+  <section class="about">
+    <p>
+      I started as a production engineer coordinating up to 14 concurrent projects at SMS Group in India —
+      tracking CAD records, supporting procurement, and running a process-improvement initiative that cut
+      man-hours by 35%. That work convinced me the real leverage in engineering sits at the intersection with
+      business: procurement decisions, project timelines, and process design.
+    </p>
+    <p>
+      I moved to TU Berlin to formalize that shift, adding supply chain simulation, lean methodology, and
+      financial and project management coursework on top of an engineering foundation. The four projects
+      below trace that path — each one framed the way it would show up in a technical file: context, method,
+      result.
+    </p>
+  </section>
+
+  <div class="dim"><span class="label">02 — Project Sheets</span></div>
+  <section class="projects">
+
+    <article class="sheet">
+      <div class="sheet-body">
+        <h3 class="sheet-title">DMAIC Continuous Improvement Initiative</h3>
+        <p class="sheet-context">SMS Group — engineering &amp; project coordination team handling recurring
+          inefficiencies across concurrent project workflows.</p>
+        <p class="sheet-role"><strong>My role:</strong> Led a DMAIC-based improvement cycle end to end —
+          defining the problem, measuring current-state process time, identifying root causes, and
+          implementing a revised workflow across the team.</p>
+      </div>
+      <div class="stamp">
+        <div><span class="k">Project No.</span><span class="v">01</span></div>
+        <div><span class="k">Method</span><span class="v">DMAIC</span></div>
+        <div><span class="k">Tools</span><span class="v">SAP R/3, Excel</span></div>
+        <div><span class="k">Result</span><span class="v result">−35% man-hours</span></div>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="sheet-body">
+        <h3 class="sheet-title">Value Stream Mapping Workshop</h3>
+        <p class="sheet-context">TU Berlin — applied lean management coursework, mapping a production
+          process from current state to a redesigned future state.</p>
+        <p class="sheet-role"><strong>My role:</strong> Built the current-state value stream map, identified
+          non-value-adding steps and wait times, then designed and presented a future-state map that removed
+          the largest bottlenecks.</p>
+      </div>
+      <div class="stamp">
+        <div><span class="k">Project No.</span><span class="v">02</span></div>
+        <div><span class="k">Method</span><span class="v">VSM</span></div>
+        <div><span class="k">Tools</span><span class="v">Visio, Excel</span></div>
+        <div><span class="k">Result</span><span class="v result">−40% lead time</span></div>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="sheet-body">
+        <h3 class="sheet-title">8-Country Supply Chain Simulation</h3>
+        <p class="sheet-context">TU Berlin — anyLogistix coursework modeling a distribution network across
+          eight European countries.</p>
+        <p class="sheet-role"><strong>My role:</strong> Modeled the network's nodes, transport routes, and
+          demand scenarios in anyLogistix, then ran comparative simulations to evaluate network design
+          trade-offs.</p>
+      </div>
+      <div class="stamp">
+        <div><span class="k">Project No.</span><span class="v">03</span></div>
+        <div><span class="k">Method</span><span class="v">Network Sim</span></div>
+        <div><span class="k">Tools</span><span class="v">anyLogistix</span></div>
+        <div><span class="k">Result</span><span class="v result">8-country model</span></div>
+      </div>
+    </article>
+
+    <article class="sheet">
+      <div class="sheet-body">
+        <h3 class="sheet-title">5S Warehouse Implementation</h3>
+        <p class="sheet-context">HEMRL internship — warehouse operations with unstructured storage and
+          low space utilization.</p>
+        <p class="sheet-role"><strong>My role:</strong> Ran a 5S implementation — sorting, organizing, and
+          standardizing storage layout — to recover usable warehouse space.</p>
+      </div>
+      <div class="stamp">
+        <div><span class="k">Project No.</span><span class="v">04</span></div>
+        <div><span class="k">Method</span><span class="v">5S</span></div>
+        <div><span class="k">Tools</span><span class="v">Layout Planning</span></div>
+        <div><span class="k">Result</span><span class="v result">+25% space recovered</span></div>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="dim"><span class="label">03 — Tools &amp; Methods</span></div>
+  <section class="tools">
+    <span class="tool-tag">SAP R/3</span>
+    <span class="tool-tag">Power BI</span>
+    <span class="tool-tag">Microsoft Excel</span>
+    <span class="tool-tag">PowerPoint</span>
+    <span class="tool-tag">Visio</span>
+    <span class="tool-tag">anyLogistix</span>
+    <span class="tool-tag">Kanban</span>
+    <span class="tool-tag">Jira</span>
+    <span class="tool-tag">Confluence</span>
+    <span class="tool-tag">DMAIC</span>
+    <span class="tool-tag">VSM</span>
+    <span class="tool-tag">SIPOC</span>
+  </section>
+
+  <div class="dim"><span class="label">04 — Certifications &amp; Languages</span></div>
+  <section class="split">
+    <div>
+      <h2>Certifications</h2>
+      <div class="lang-row"><span>Six Sigma Green Belt</span><span>ISO 13053:2011</span></div>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <div class="lang-row"><span>English</span><span>C1</span></div>
+      <div class="lang-row"><span>German</span><span>B1</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 Shreenivas Badageri — Berlin, Germany</span>
+    <a class="cta" href="https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+  </div>
+</footer>
+
+</body>
+</html>
